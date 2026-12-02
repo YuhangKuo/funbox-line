@@ -4,26 +4,15 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Funbox / 來玩聚 LINE 官方帳號一鍵抽獎</title>
+<title>12/3 12/4 陀螺抽選</title>
 <style>
         body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px; color: #333; }
         h1 { text-align: center; font-size: 20px; color: #1f497d; margin-bottom: 5px; }
         p.subtitle { text-align: center; font-size: 13px; color: #666; margin-bottom: 20px; }
-        .filter-btn-group { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
         .filter-btn { padding: 8px 16px; border: none; background: #e0e0e0; border-radius: 20px; font-weight: bold; cursor: pointer; }
         .filter-btn.active { background: #00c300; color: white; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; max-width: 1000px; margin: 0 auto; }
-        .card { background: white; border-radius: 12px; padding: 12px 16px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); display: flex; justify-content: space-between; align-items: center; }
-        .card-info { display: flex; flex-direction: column; }
-        .store-name { font-size: 15px; font-weight: bold; margin: 2px 0; color: #222; }
-        .line-id { font-size: 12px; color: #666; }
-        .add-btn { background-color: #00c300; color: white; text-decoration: none; font-weight: bold; padding: 8px 14px; border-radius: 8px; font-size: 13px; white-space: nowrap; transition: background 0.2s; }
-        .add-btn.clicked { background-color: #a0a0a0 !important; }
 
     
-        .page-tabs { display:flex; justify-content:center; gap:10px; margin:8px auto 18px; flex-wrap:wrap; }
-        .page-tab { padding:9px 18px; border:0; border-radius:20px; background:#e0e0e0; font-weight:bold; cursor:pointer; }
-        .page-tab.active { background:#1f497d; color:white; }
         .draw-filter-btn-group { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:20px; }
         .draw-list { max-width:1000px; margin:0 auto; }
         .draw-city { font-size:18px; font-weight:bold; color:#1f497d; margin:22px 0 10px; padding-bottom:6px; border-bottom:2px solid #1f497d; }
@@ -797,14 +786,12 @@ html.theme-dark .draw-main-title { color: #a9c8ff !important; }
 html.theme-dark p.subtitle,
 html.theme-dark .draw-last-updated,
 html.theme-dark .draw-start,
-html.theme-dark .line-id,
 html.theme-dark .draw-mode-desc,
 html.theme-dark .continuous-draw-progress,
 html.theme-dark .continuous-draw-store,
 html.theme-dark #continuousDrawAutoStatus { color: #aab5c5 !important; }
 
 /* 門市清單與抽選門市卡片 */
-html.theme-dark .card,
 html.theme-dark .draw-store,
 html.theme-dark .continuous-draw-panel,
 html.theme-dark .draw-mode-panel,
@@ -815,7 +802,6 @@ html.theme-dark #missing-store-panel {
     border-color: #354254 !important;
     box-shadow: 0 2px 8px rgba(0,0,0,.28) !important;
 }
-html.theme-dark .store-name,
 html.theme-dark .draw-store-name,
 html.theme-dark .draw-product,
 html.theme-dark .continuous-draw-product,
@@ -848,7 +834,6 @@ html.theme-dark .draw-item-clickable.quick-drawn .draw-product {
 
 /* 篩選按鈕與下拉選單 */
 html.theme-dark .filter-btn:not(.active),
-html.theme-dark .page-tab:not(.active),
 html.theme-dark .time-filter-btn:not(.active),
 html.theme-dark .draw-mode-btn:not(.active),
 html.theme-dark .continuous-draw-scope:not(.active),
@@ -858,7 +843,6 @@ html.theme-dark .continuous-draw-skip {
     border-color: #465366 !important;
 }
 html.theme-dark .filter-btn.active,
-html.theme-dark .page-tab.active,
 html.theme-dark .time-filter-btn.active,
 html.theme-dark .draw-mode-btn.active,
 html.theme-dark .continuous-draw-scope.active {
@@ -890,8 +874,6 @@ html.theme-dark .draw-missing-box { border-color: #354254 !important; }
 
 /* 連結與按鈕保留品牌辨識色，已抽選灰底仍保持可辨識 */
 html.theme-dark .draw-link,
-html.theme-dark .add-btn,
-html.theme-dark .add-friend-btn,
 html.theme-dark .continuous-draw-open { color: #fff !important; }
 html.theme-dark .draw-link.clicked,
 html.theme-dark .draw-item.quick-drawn .draw-link,
@@ -903,7 +885,6 @@ html.theme-dark #page-draws .draw-item.quick-drawn .draw-link {
 html.theme-dark .draw-mode-btn,
 html.theme-dark .filter-btn,
 html.theme-dark .time-filter-btn,
-html.theme-dark .page-tab,
 html.theme-dark .continuous-draw-scope,
 html.theme-dark .continuous-draw-open,
 html.theme-dark .continuous-draw-next,
@@ -921,19 +902,21 @@ html.theme-dark .continuous-draw-skip {
     } catch (e) {}
 })();
 </script>
-<script id="draw-round-cleanup-1113-1114">
+<script id="draw-round-cleanup-1203-1204">
 (function(){
-  var marker = 'funbox_round_cleanup_1120_1121_v1';
+  var marker = 'funbox_round_cleanup_1203_1204_v1';
   try {
     if (localStorage.getItem(marker) !== 'done') {
+      // 清除所有舊期抽選紀錄與門市篩選選擇；保留好友清單、暗黑模式及自動抽選間隔。
+      var drawHistoryKeys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var key = localStorage.key(i);
+        if (/^(funbox_continuous_draw_.*_drawn|visited_draw_links_.*)$/.test(key || '')) {
+          drawHistoryKeys.push(key);
+        }
+      }
+      drawHistoryKeys.forEach(function(key){ try { localStorage.removeItem(key); } catch(e) {} });
       [
-        'funbox_continuous_draw_1113_1114_drawn',
-        'visited_draw_links_1113_1114',
-        'funbox_continuous_draw_1106_1107_drawn',
-        'visited_draw_links_1106_1107',
-        'funbox_continuous_draw_1002_1003_drawn',
-        'visited_draw_links_1002_1003',
-        'funbox_continuous_draw_v9_drawn',
         'funbox_selected_draw_region',
         'funbox_selected_draw_product',
         'funbox_selected_draw_time'
@@ -949,89 +932,10 @@ html.theme-dark .continuous-draw-skip {
 </script>
 </head>
 <body>
-<h1 id="stores-title" style="display:none;; display:none !important">LINE 門市帳號一鍵快速加好友</h1>
-<p class="subtitle" id="stores-subtitle" style="display:none;; display:none !important">上方可直接依縣市篩選門市；點擊右側按鈕會開啟 LINE App 加好友（已點過會自動變灰色）</p>
-<div class="filter-btn-group" style="display:none;; display:none !important">
-<button class="filter-btn active" onclick="filterRegion('all', this)">全部 (77)</button>
-<button class="filter-btn" onclick="filterRegion('台北市', this)">台北市 (13)</button><button class="filter-btn" onclick="filterRegion('新北市', this)">新北市 (8)</button><button class="filter-btn" onclick="filterRegion('桃園市', this)">桃園市 (7)</button><button class="filter-btn" onclick="filterRegion('新竹市', this)">新竹市 (3)</button><button class="filter-btn" onclick="filterRegion('新竹縣', this)">新竹縣 (2)</button><button class="filter-btn" onclick="filterRegion('苗栗縣', this)">苗栗縣 (1)</button><button class="filter-btn" onclick="filterRegion('台中市', this)">台中市 (9)</button><button class="filter-btn" onclick="filterRegion('彰化縣', this)">彰化縣 (2)</button><button class="filter-btn" onclick="filterRegion('雲林縣', this)">雲林縣 (1)</button><button class="filter-btn" onclick="filterRegion('嘉義市', this)">嘉義市 (3)</button><button class="filter-btn" onclick="filterRegion('台南市', this)">台南市 (5)</button><button class="filter-btn" onclick="filterRegion('高雄市', this)">高雄市 (14)</button><button class="filter-btn" onclick="filterRegion('屏東縣', this)">屏東縣 (3)</button><button class="filter-btn" onclick="filterRegion('宜蘭縣', this)">宜蘭縣 (1)</button><button class="filter-btn" onclick="filterRegion('花蓮縣', this)">花蓮縣 (1)</button><button class="filter-btn" onclick="filterRegion('台東縣', this)">台東縣 (2)</button><button class="filter-btn" onclick="filterRegion('澎湖縣', this)">澎湖縣 (1)</button></div>
-<div class="grid" id="storeGrid" style="display:none;; display:none !important">
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">來玩聚-台北地下街店</div><span class="line-id">@453cqkyj</span></div><a class="add-btn" href="https://line.me/ti/p/~@453cqkyj" id="btn-453cqkyj" onclick="markVisited('453cqkyj')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">新楠家樂福</div><span class="line-id">@022itqlw</span></div><a class="add-btn" href="https://line.me/ti/p/~@022itqlw" id="btn-022itqlw" onclick="markVisited('022itqlw')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台南市"><div class="card-info"><div class="store-name">台南新仁家樂福</div><span class="line-id">@162fxyom</span></div><a class="add-btn" href="https://line.me/ti/p/~@162fxyom" id="btn-162fxyom" onclick="markVisited('162fxyom')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="彰化縣"><div class="card-info"><div class="store-name">彰化家樂福</div><span class="line-id">@766sgllj</span></div><a class="add-btn" href="https://line.me/ti/p/~@766sgllj" id="btn-766sgllj" onclick="markVisited('766sgllj')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="彰化縣"><div class="card-info"><div class="store-name">員林大潤發</div><span class="line-id">@958tzuco</span></div><a class="add-btn" href="https://line.me/ti/p/~@958tzuco" id="btn-958tzuco" onclick="markVisited('958tzuco')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="雲林縣"><div class="card-info"><div class="store-name">斗六家樂福</div><span class="line-id">@rsp8657s</span></div><a class="add-btn" href="https://line.me/ti/p/~@rsp8657s" id="btn-rsp8657s" onclick="markVisited('rsp8657s')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">鳳山家樂福</div><span class="line-id">@189yvcce</span></div><a class="add-btn" href="https://line.me/ti/p/~@189yvcce" id="btn-189yvcce" onclick="markVisited('189yvcce')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">楠梓家樂福</div><span class="line-id">@241cmnww</span></div><a class="add-btn" href="https://line.me/ti/p/~@241cmnww" id="btn-241cmnww" onclick="markVisited('241cmnww')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="屏東縣"><div class="card-info"><div class="store-name">新屏家樂福</div><span class="line-id">@308oaews</span></div><a class="add-btn" href="https://line.me/ti/p/~@308oaews" id="btn-308oaews" onclick="markVisited('308oaews')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">台北忠孝遠東SOGO</div><span class="line-id">@lcn7452p</span></div><a class="add-btn" href="https://line.me/ti/p/~@lcn7452p" id="btn-lcn7452p" onclick="markVisited('lcn7452p')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">三越南西</div><span class="line-id">@626iceit</span></div><a class="add-btn" href="https://line.me/ti/p/~@626iceit" id="btn-626iceit" onclick="markVisited('626iceit')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">三越站前</div><span class="line-id">@631ovgxp</span></div><a class="add-btn" href="https://line.me/ti/p/~@631ovgxp" id="btn-631ovgxp" onclick="markVisited('631ovgxp')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">天母SOGO</div><span class="line-id">@377cbfue</span></div><a class="add-btn" href="https://line.me/ti/p/~@377cbfue" id="btn-377cbfue" onclick="markVisited('377cbfue')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">高島屋百貨</div><span class="line-id">@xbm4599s</span></div><a class="add-btn" href="https://line.me/ti/p/~@xbm4599s" id="btn-xbm4599s" onclick="markVisited('xbm4599s')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">比漾廣場</div><span class="line-id">@ufq5307a</span></div><a class="add-btn" href="https://line.me/ti/p/~@ufq5307a" id="btn-ufq5307a" onclick="markVisited('ufq5307a')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">桃園站前</div><span class="line-id">@fcm1241y</span></div><a class="add-btn" href="https://line.me/ti/p/~@fcm1241y" id="btn-fcm1241y" onclick="markVisited('fcm1241y')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">桃園遠東</div><span class="line-id">@bix0595a</span></div><a class="add-btn" href="https://line.me/ti/p/~@bix0595a" id="btn-bix0595a" onclick="markVisited('bix0595a')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">信義新天地A8館</div><span class="line-id">@983dfazy</span></div><a class="add-btn" href="https://line.me/ti/p/~@983dfazy" id="btn-983dfazy" onclick="markVisited('983dfazy')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新竹市"><div class="card-info"><div class="store-name">新竹遠東</div><span class="line-id">@822rfnmr</span></div><a class="add-btn" href="https://line.me/ti/p/~@822rfnmr" id="btn-822rfnmr" onclick="markVisited('822rfnmr')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">中壢SOGO</div><span class="line-id">@xcs3672w</span></div><a class="add-btn" href="https://line.me/ti/p/~@xcs3672w" id="btn-xcs3672w" onclick="markVisited('xcs3672w')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">板橋遠東</div><span class="line-id">@083zoknr</span></div><a class="add-btn" href="https://line.me/ti/p/~@083zoknr" id="btn-083zoknr" onclick="markVisited('083zoknr')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">中和環球</div><span class="line-id">@zgq9395a</span></div><a class="add-btn" href="https://line.me/ti/p/~@zgq9395a" id="btn-zgq9395a" onclick="markVisited('zgq9395a')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">板橋大遠百</div><span class="line-id">@585clqqg</span></div><a class="add-btn" href="https://line.me/ti/p/~@585clqqg" id="btn-585clqqg" onclick="markVisited('585clqqg')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新竹市"><div class="card-info"><div class="store-name">新竹巨城</div><span class="line-id">@532otwmb</span></div><a class="add-btn" href="https://line.me/ti/p/~@532otwmb" id="btn-532otwmb" onclick="markVisited('532otwmb')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">美麗華</div><span class="line-id">@660hextn</span></div><a class="add-btn" href="https://line.me/ti/p/~@660hextn" id="btn-660hextn" onclick="markVisited('660hextn')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">中壢大江</div><span class="line-id">@099ldnvw</span></div><a class="add-btn" href="https://line.me/ti/p/~@099ldnvw" id="btn-099ldnvw" onclick="markVisited('099ldnvw')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="宜蘭縣"><div class="card-info"><div class="store-name">新月廣場</div><span class="line-id">@027iendl</span></div><a class="add-btn" href="https://line.me/ti/p/~@027iendl" id="btn-027iendl" onclick="markVisited('027iendl')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">潤泰南港車站店</div><span class="line-id">@924tguor</span></div><a class="add-btn" href="https://line.me/ti/p/~@924tguor" id="btn-924tguor" onclick="markVisited('924tguor')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="苗栗縣"><div class="card-info"><div class="store-name">苗栗尚順</div><span class="line-id">@185vowmo</span></div><a class="add-btn" href="https://line.me/ti/p/~@185vowmo" id="btn-185vowmo" onclick="markVisited('185vowmo')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">汐科遠雄</div><span class="line-id">@mhb3876c</span></div><a class="add-btn" href="https://line.me/ti/p/~@mhb3876c" id="btn-mhb3876c" onclick="markVisited('mhb3876c')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">桃園環球A8</div><span class="line-id">@lae4656h</span></div><a class="add-btn" href="https://line.me/ti/p/~@lae4656h" id="btn-lae4656h" onclick="markVisited('lae4656h')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新竹市"><div class="card-info"><div class="store-name">新竹遠雄湳雅</div><span class="line-id">@agl4214l</span></div><a class="add-btn" href="https://line.me/ti/p/~@agl4214l" id="btn-agl4214l" onclick="markVisited('agl4214l')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">樹林秀泰</div><span class="line-id">@046txnme</span></div><a class="add-btn" href="https://line.me/ti/p/~@046txnme" id="btn-046txnme" onclick="markVisited('046txnme')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">淡水禮萊廣場</div><span class="line-id">@944creff</span></div><a class="add-btn" href="https://line.me/ti/p/~@944creff" id="btn-944creff" onclick="markVisited('944creff')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">天母三越</div><span class="line-id">@237annfd</span></div><a class="add-btn" href="https://line.me/ti/p/~@237annfd" id="btn-237annfd" onclick="markVisited('237annfd')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">遠百信義A13</div><span class="line-id">@020sqlyp</span></div><a class="add-btn" href="https://line.me/ti/p/~@020sqlyp" id="btn-020sqlyp" onclick="markVisited('020sqlyp')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">台茂購物中心</div><span class="line-id">@504tdsbb</span></div><a class="add-btn" href="https://line.me/ti/p/~@504tdsbb" id="btn-504tdsbb" onclick="markVisited('504tdsbb')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">宏匯廣場</div><span class="line-id">@513vgbqo</span></div><a class="add-btn" href="https://line.me/ti/p/~@513vgbqo" id="btn-513vgbqo" onclick="markVisited('513vgbqo')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="桃園市"><div class="card-info"><div class="store-name">桃園環球A19</div><span class="line-id">@403qwxdn</span></div><a class="add-btn" href="https://line.me/ti/p/~@403qwxdn" id="btn-403qwxdn" onclick="markVisited('403qwxdn')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新竹縣"><div class="card-info"><div class="store-name">竹北遠東</div><span class="line-id">@642vdyvq</span></div><a class="add-btn" href="https://line.me/ti/p/~@642vdyvq" id="btn-642vdyvq" onclick="markVisited('642vdyvq')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新竹縣"><div class="card-info"><div class="store-name">新竹享平方</div><span class="line-id">@062qoqex</span></div><a class="add-btn" href="https://line.me/ti/p/~@062qoqex" id="btn-062qoqex" onclick="markVisited('062qoqex')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="新北市"><div class="card-info"><div class="store-name">新店裕隆城</div><span class="line-id">@491uicsm</span></div><a class="add-btn" href="https://line.me/ti/p/~@491uicsm" id="btn-491uicsm" onclick="markVisited('491uicsm')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台北市"><div class="card-info"><div class="store-name">南港LaLaport</div><span class="line-id">@924ngwfb</span></div><a class="add-btn" href="https://line.me/ti/p/~@924ngwfb" id="btn-924ngwfb" onclick="markVisited('924ngwfb')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中中友</div><span class="line-id">@815dstuy</span></div><a class="add-btn" href="https://line.me/ti/p/~@815dstuy" id="btn-815dstuy" onclick="markVisited('815dstuy')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">豐原太平洋</div><span class="line-id">@094mvrhb</span></div><a class="add-btn" href="https://line.me/ti/p/~@094mvrhb" id="btn-094mvrhb" onclick="markVisited('094mvrhb')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中遠東</div><span class="line-id">@147vfxjr</span></div><a class="add-btn" href="https://line.me/ti/p/~@147vfxjr" id="btn-147vfxjr" onclick="markVisited('147vfxjr')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">廣三SOGO</div><span class="line-id">@526bsjmb</span></div><a class="add-btn" href="https://line.me/ti/p/~@526bsjmb" id="btn-526bsjmb" onclick="markVisited('526bsjmb')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中三越</div><span class="line-id">@833rhkmr</span></div><a class="add-btn" href="https://line.me/ti/p/~@833rhkmr" id="btn-833rhkmr" onclick="markVisited('833rhkmr')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="嘉義市"><div class="card-info"><div class="store-name">嘉義遠東</div><span class="line-id">@gno1826d</span></div><a class="add-btn" href="https://line.me/ti/p/~@gno1826d" id="btn-gno1826d" onclick="markVisited('gno1826d')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="嘉義市"><div class="card-info"><div class="store-name">嘉義耐斯</div><span class="line-id">@121nsdww</span></div><a class="add-btn" href="https://line.me/ti/p/~@121nsdww" id="btn-121nsdww" onclick="markVisited('121nsdww')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="嘉義市"><div class="card-info"><div class="store-name">嘉義三越</div><span class="line-id">@zhj4962p</span></div><a class="add-btn" href="https://line.me/ti/p/~@zhj4962p" id="btn-zhj4962p" onclick="markVisited('zhj4962p')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中新時代</div><span class="line-id">@hdg3289a</span></div><a class="add-btn" href="https://line.me/ti/p/~@hdg3289a" id="btn-hdg3289a" onclick="markVisited('hdg3289a')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">文心秀泰</div><span class="line-id">@605dilqq</span></div><a class="add-btn" href="https://line.me/ti/p/~@605dilqq" id="btn-605dilqq" onclick="markVisited('605dilqq')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">麗寶一期</div><span class="line-id">@829adhop</span></div><a class="add-btn" href="https://line.me/ti/p/~@829adhop" id="btn-829adhop" onclick="markVisited('829adhop')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中港三井</div><span class="line-id">@816xpruh</span></div><a class="add-btn" href="https://line.me/ti/p/~@816xpruh" id="btn-816xpruh" onclick="markVisited('816xpruh')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中Lalaport</div><span class="line-id">@620dfrfm</span></div><a class="add-btn" href="https://line.me/ti/p/~@620dfrfm" id="btn-620dfrfm" onclick="markVisited('620dfrfm')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台中市"><div class="card-info"><div class="store-name">台中漢神洲際</div><span class="line-id">@218xxrbx</span></div><a class="add-btn" href="https://line.me/ti/p/~@218xxrbx" id="btn-218xxrbx" onclick="markVisited('218xxrbx')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">高雄漢神</div><span class="line-id">@897upgfr</span></div><a class="add-btn" href="https://line.me/ti/p/~@897upgfr" id="btn-897upgfr" onclick="markVisited('897upgfr')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">Funbox-高雄SOGO店</div><span class="line-id">@845nallq</span></div><a class="add-btn" href="https://line.me/ti/p/~@845nallq" id="btn-845nallq" onclick="markVisited('845nallq')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="屏東縣"><div class="card-info"><div class="store-name">屏東太平洋</div><span class="line-id">@ess7711t</span></div><a class="add-btn" href="https://line.me/ti/p/~@ess7711t" id="btn-ess7711t" onclick="markVisited('ess7711t')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台南市"><div class="card-info"><div class="store-name">台南遠百</div><span class="line-id">@373rxyat</span></div><a class="add-btn" href="https://line.me/ti/p/~@373rxyat" id="btn-373rxyat" onclick="markVisited('373rxyat')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">高雄大遠百</div><span class="line-id">@204edsnm</span></div><a class="add-btn" href="https://line.me/ti/p/~@204edsnm" id="btn-204edsnm" onclick="markVisited('204edsnm')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台南市"><div class="card-info"><div class="store-name">台南西門</div><span class="line-id">@344rybaf</span></div><a class="add-btn" href="https://line.me/ti/p/~@344rybaf" id="btn-344rybaf" onclick="markVisited('344rybaf')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">漢神巨蛋</div><span class="line-id">@ldh6278d</span></div><a class="add-btn" href="https://line.me/ti/p/~@ldh6278d" id="btn-ldh6278d" onclick="markVisited('ldh6278d')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">高雄左營</div><span class="line-id">@obz8096L</span></div><a class="add-btn" href="https://line.me/ti/p/~@obz8096L" id="btn-obz8096L" onclick="markVisited('obz8096L')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">夢時代二館</div><span class="line-id">@ott3541o</span></div><a class="add-btn" href="https://line.me/ti/p/~@ott3541o" id="btn-ott3541o" onclick="markVisited('ott3541o')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="屏東縣"><div class="card-info"><div class="store-name">屏東環球</div><span class="line-id">@xhi2668e</span></div><a class="add-btn" href="https://line.me/ti/p/~@xhi2668e" id="btn-xhi2668e" onclick="markVisited('xhi2668e')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台南市"><div class="card-info"><div class="store-name">南紡購物中心</div><span class="line-id">@msq0107x</span></div><a class="add-btn" href="https://line.me/ti/p/~@msq0107x" id="btn-msq0107x" onclick="markVisited('msq0107x')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="澎湖縣"><div class="card-info"><div class="store-name">澎坊商場</div><span class="line-id">@185ybuaz</span></div><a class="add-btn" href="https://line.me/ti/p/~@185ybuaz" id="btn-185ybuaz" onclick="markVisited('185ybuaz')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">高雄大立</div><span class="line-id">@917hatdy</span></div><a class="add-btn" href="https://line.me/ti/p/~@917hatdy" id="btn-917hatdy" onclick="markVisited('917hatdy')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">義大二館</div><span class="line-id">@bxd6822t</span></div><a class="add-btn" href="https://line.me/ti/p/~@bxd6822t" id="btn-bxd6822t" onclick="markVisited('bxd6822t')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">義享天地</div><span class="line-id">@777nkbeo</span></div><a class="add-btn" href="https://line.me/ti/p/~@777nkbeo" id="btn-777nkbeo" onclick="markVisited('777nkbeo')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="高雄市"><div class="card-info"><div class="store-name">大魯閣新光</div><span class="line-id">@fko7562c</span></div><a class="add-btn" href="https://line.me/ti/p/~@fko7562c" id="btn-fko7562c" onclick="markVisited('fko7562c')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台南市"><div class="card-info"><div class="store-name">台南三井</div><span class="line-id">@212isujx</span></div><a class="add-btn" href="https://line.me/ti/p/~@212isujx" id="btn-212isujx" onclick="markVisited('212isujx')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="花蓮縣"><div class="card-info"><div class="store-name">花蓮遠東</div><span class="line-id">@ymc0892z</span></div><a class="add-btn" href="https://line.me/ti/p/~@ymc0892z" id="btn-ymc0892z" onclick="markVisited('ymc0892z')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台東縣"><div class="card-info"><div class="store-name">台東家樂福</div><span class="line-id">@438glrqv</span></div><a class="add-btn" href="https://line.me/ti/p/~@438glrqv" id="btn-438glrqv" onclick="markVisited('438glrqv')" rel="noopener" target="_blank">＋ 加好友</a></div>
-<div class="card" data-region="台東縣"><div class="card-info"><div class="store-name">台東秀泰</div><span class="line-id">@438glrqv</span></div><div class="card-actions"><a class="add-friend-btn" href="https://line.me/R/ti/p/@438glrqv" rel="noopener" target="_blank">＋ 加好友</a></div></div></div>
+<script id="remove-unused-line-friends-state">
+try { localStorage.removeItem('visited_lines'); } catch (e) {}
+</script>
+
 <div id="page-draws" style="display:block;"><style>
 #page-draws .draw-fixed-warning{
     margin-top:4px;
@@ -1073,14 +977,14 @@ html.theme-dark .continuous-draw-skip {
 </style>
 <div class="draw-title-wrap">
 <div class="draw-header-actions">
-<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/11/20 11:11</div>
+<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/02 17:31</div>
 <button aria-checked="false" aria-label="切換暗黑模式" class="theme-toggle" id="themeToggle" role="switch" type="button">
 <span aria-hidden="true" class="theme-toggle-icon" id="themeToggleIcon">🌙</span>
 <span class="theme-toggle-label" id="themeToggleLabel">暗黑模式</span>
 <span aria-hidden="true" class="theme-switch-track"><span class="theme-switch-thumb"></span></span>
 </button>
 </div>
-<h1 class="draw-main-title">11/20 11/21 抽選</h1>
+<h1 class="draw-main-title">12/3 12/4 陀螺抽選</h1>
 <div class="draw-mode-panel" id="drawModePanel">
 <div class="draw-mode-title">抽選模式</div>
 <div class="draw-mode-buttons">
@@ -1103,13 +1007,12 @@ html.theme-dark .continuous-draw-skip {
 <div aria-live="polite" id="continuousDrawAutoStatus" role="status" style="margin-top:8px;text-align:center;font-size:12px;line-height:1.5;color:#666;">自動偵測：目前為手動模式</div>
 </div>
 </div>
-<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">幾乎都沒賣</div></div>
-<div class="draw-filter-btn-group"><button class="filter-btn active" onclick="filterDrawRegion('all', this)">全部 (7)</button><button class="filter-btn" onclick="filterDrawRegion('台北市', this)">台北市 (3)</button><button class="filter-btn" onclick="filterDrawRegion('新北市', this)">新北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('桃園市', this)">桃園市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹市', this)">新竹市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹縣', this)">新竹縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('苗栗縣', this)">苗栗縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台中市', this)">台中市 (2)</button><button class="filter-btn" onclick="filterDrawRegion('彰化縣', this)">彰化縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('雲林縣', this)">雲林縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('嘉義市', this)">嘉義市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台南市', this)">台南市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('高雄市', this)">高雄市 (1)</button><button class="filter-btn" onclick="filterDrawRegion('屏東縣', this)">屏東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('宜蘭縣', this)">宜蘭縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('花蓮縣', this)">花蓮縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台東縣', this)">台東縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('澎湖縣', this)">澎湖縣 (0)</button></div>
+<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">目前尚無資料</div></div>
+<div class="draw-filter-btn-group"><button class="filter-btn active" onclick="filterDrawRegion('all', this)">全部 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台北市', this)">台北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新北市', this)">新北市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('桃園市', this)">桃園市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹市', this)">新竹市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('新竹縣', this)">新竹縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('苗栗縣', this)">苗栗縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台中市', this)">台中市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('彰化縣', this)">彰化縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('雲林縣', this)">雲林縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('嘉義市', this)">嘉義市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台南市', this)">台南市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('高雄市', this)">高雄市 (0)</button><button class="filter-btn" onclick="filterDrawRegion('屏東縣', this)">屏東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('宜蘭縣', this)">宜蘭縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('花蓮縣', this)">花蓮縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('台東縣', this)">台東縣 (0)</button><button class="filter-btn" onclick="filterDrawRegion('澎湖縣', this)">澎湖縣 (0)</button></div>
 <div class="draw-secondary-filters">
 <div class="product-filter-wrap">
 <label class="product-filter-label" for="drawProductFilter">商品篩選：</label>
-<select class="product-filter-select" id="drawProductFilter" onchange="filterDrawProduct(this.value)">
-<option value="all">全部商品</option><option value="BX-09">BX-09</option><option value="BX-52">BX-52</option><option value="BX-53">BX-53</option><option value="BX-56">BX-56</option></select>
+<select class="product-filter-select" id="drawProductFilter" onchange="filterDrawProduct(this.value)"><option value="all">全部商品</option></select>
 </div>
 <div class="time-filter-wrap">
 <div class="product-filter-label">時間篩選：</div>
@@ -1123,9 +1026,9 @@ html.theme-dark .continuous-draw-skip {
 </div>
 <div class="draw-list">
 <div class="draw-city-group" data-draw-city-group="台北市"><div class="draw-city" data-draw-city-heading="台北市">台北市</div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="12:00"><div class="draw-store-name">來玩聚-台北地下街店</div><div class="draw-start">抽選/購買時間：2026/11/20 12:00～2026/11/21 19:30</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qcnCS0Fp" data-draw-id="draw-laiparty-taipei-underground-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Tv9Wpfs" data-draw-id="draw-laiparty-taipei-underground-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/slp9OtD" data-draw-id="draw-laiparty-taipei-underground-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-新光三越站前店</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/PMQDdkz" data-draw-id="draw-funbox-station-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/yBPLkVN" data-draw-id="draw-funbox-station-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5mnBc67" data-draw-id="draw-funbox-station-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div></div></div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-信義A8</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/U5j46EN" data-draw-id="draw-funbox-xinyi-a8-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/VDBzFRx" data-draw-id="draw-funbox-xinyi-a8-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+
+
+
 
 
 
@@ -1165,8 +1068,21 @@ html.theme-dark .continuous-draw-skip {
 
 <div class="draw-city-group" data-draw-city-group="台中市">
 <div class="draw-city" data-draw-city-heading="台中市">台中市</div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-文心秀泰</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5iu16JK" data-draw-id="draw-funbox-wenxin-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/s4ZaMpn" data-draw-id="draw-funbox-wenxin-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/oHrh9gr" data-draw-id="draw-funbox-wenxin-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div></div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox-台中遠東</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QkPVQA5" data-draw-id="draw-funbox-taichung-far-eastern-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/uUUV4SO" data-draw-id="draw-funbox-taichung-far-eastern-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/UCVAFQA" data-draw-id="draw-funbox-taichung-far-eastern-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/P1DZh75" data-draw-id="draw-funbox-taichung-far-eastern-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00">
+  <div class="draw-store-name">Funbox 廣三 SOGO</div>
+  <div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 21:00</div>
+  <div class="draw-items">
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/yCJKjkeR" data-draw-id="draw-funbox-guangsan-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">BX-54 凱旋極神0-70LP</div>
+    </div>
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/yasbNxT" data-draw-id="draw-funbox-guangsan-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">CX-20 豪華改造組C</div>
+    </div>
+  </div>
+</div>
+
+
+
 
 
 
@@ -1189,7 +1105,7 @@ html.theme-dark .continuous-draw-skip {
 
 </div>
 <div class="draw-city-group" data-draw-city-group="高雄市"><div class="draw-city" data-draw-city-heading="高雄市">高雄市</div>
-<div class="draw-store" data-draw-city="高雄市" data-draw-start-time="11:00"><div class="draw-store-name">義大世界購物廣場 Funbox 義大2館</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/O2eLlnz" data-draw-id="draw-funbox-eda-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 耀輝龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/P7gSNpu" data-draw-id="draw-funbox-eda-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div></div></div>
+
 
 
 
@@ -1207,11 +1123,22 @@ html.theme-dark .continuous-draw-skip {
 </div>
 <div class="draw-city-group" data-draw-city-group="花蓮縣">
 <div class="draw-city" data-draw-city-heading="花蓮縣">花蓮縣</div>
-
+<div class="draw-store" data-draw-city="花蓮縣" data-draw-start-time="11:00">
+  <div class="draw-store-name">FUNBOX 花蓮店</div>
+  <div class="draw-start">抽選開始時間：2026/12/04 11:00</div>
+  <div class="draw-items">
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/TLfwFg0" data-draw-id="draw-funbox-hualien-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">BX-54 凱旋極神</div>
+    </div>
+    <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Z6BIuBW" data-draw-id="draw-funbox-hualien-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0">
+      <div class="draw-product">CX-20 豪華改造組</div>
+    </div>
+  </div>
+</div>
 </div>
 <div class="draw-city-group" data-draw-city-group="台東縣">
 <div class="draw-city" data-draw-city-heading="台東縣">台東縣</div>
-<div class="draw-store" data-draw-city="台東縣" data-draw-start-time="11:00"><div class="draw-store-name">來玩聚-台東家樂福</div><div class="draw-start">抽選/購買時間：2026/11/20 11:00～2026/11/21 20:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/R8c4nOF" data-draw-id="draw-laiparty-taitung-bx09-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-09 戰鬥陀螺X通行證</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qm5BN9W" data-draw-id="draw-laiparty-taitung-bx56-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-56 左迴旋風發射器 白紫</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/VYLzhm6" data-draw-id="draw-laiparty-taitung-bx52-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-52 輝耀龍騎士6-60LC</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/pCVAsLG" data-draw-id="draw-laiparty-taitung-bx53-1120" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-53 極限衝擊對戰組</div></div></div></div>
+
 </div>
 <div class="draw-city-group" data-draw-city-group="澎湖縣"><div class="draw-city" data-draw-city-heading="澎湖縣">澎湖縣</div></div></div></div>
 <script id="default-missing-draw-time-to-1100">
@@ -1233,33 +1160,6 @@ html.theme-dark .continuous-draw-skip {
 </script>
 <script>
 
-        function showPage(page, btnElement) {
-            document.querySelectorAll('.page-tab').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) btnElement.classList.add('active');
-
-            const storesTitle = document.getElementById('stores-title');
-            const storesSubtitle = document.getElementById('stores-subtitle');
-            const filter = document.querySelector('.filter-btn-group');
-            const storeGrid = document.getElementById('storeGrid');
-            const draws = document.getElementById('page-draws');
-
-            if (page === 'draws') {
-                storesTitle.style.display = 'none';
-                storesSubtitle.style.display = 'none';
-                filter.style.display = 'none';
-                storeGrid.style.display = 'none';
-                draws.style.display = 'block';
-                // 縣市篩選由 window.onload / 使用者點擊時處理，
-                // 這裡不要強制切回「全部」，否則重新整理會覆蓋已記住的縣市。
-            } else {
-                storesTitle.style.display = '';
-                storesSubtitle.style.display = '';
-                filter.style.display = '';
-                storeGrid.style.display = '';
-                draws.style.display = 'none';
-            }
-        }
-
         function findDrawRowById(id) {
             if (!id) return null;
             const rows = document.querySelectorAll('#page-draws .draw-item[data-draw-id]');
@@ -1279,17 +1179,17 @@ html.theme-dark .continuous-draw-skip {
             // 以「列 ID」保存，避免同一個 URL 被誤貼到兩個不同商品時兩列一起變灰。
             let visited = [];
             try {
-                visited = JSON.parse(localStorage.getItem('visited_draw_links_1120_1121') || '[]');
+                visited = JSON.parse(localStorage.getItem('visited_draw_links_1203_1204') || '[]');
                 if (!Array.isArray(visited)) visited = [];
             } catch (e) { visited = []; }
             if (!visited.includes(id)) visited.push(id);
             try {
-                localStorage.setItem('visited_draw_links_1120_1121', JSON.stringify(visited));
+                localStorage.setItem('visited_draw_links_1203_1204', JSON.stringify(visited));
             } catch (e) {}
 
             // 連續抽選仍以 URL 為主，因此同步寫入網址紀錄。
             try {
-                const key = 'funbox_continuous_draw_1120_1121_drawn';
+                const key = 'funbox_continuous_draw_1203_1204_drawn';
                 const map = JSON.parse(localStorage.getItem(key) || '{}') || {};
                 const href = row.getAttribute('data-draw-href');
                 if (href) {
@@ -1314,12 +1214,12 @@ html.theme-dark .continuous-draw-skip {
             let visited = [];
             let drawnMapForQuick = {};
             try {
-                visited = JSON.parse(localStorage.getItem('visited_draw_links_1120_1121') || '[]');
+                visited = JSON.parse(localStorage.getItem('visited_draw_links_1203_1204') || '[]');
                 if (!Array.isArray(visited)) visited = [];
             } catch (e) { visited = []; }
             try {
                 drawnMapForQuick = JSON.parse(
-                    localStorage.getItem('funbox_continuous_draw_1120_1121_drawn') || '{}'
+                    localStorage.getItem('funbox_continuous_draw_1203_1204_drawn') || '{}'
                 ) || {};
             } catch (e) { drawnMapForQuick = {}; }
 
@@ -1337,7 +1237,7 @@ html.theme-dark .continuous-draw-skip {
             });
 
             try {
-                localStorage.setItem('visited_draw_links_1120_1121', JSON.stringify(visited));
+                localStorage.setItem('visited_draw_links_1203_1204', JSON.stringify(visited));
             } catch (e) {}
         }
 
@@ -1367,35 +1267,7 @@ html.theme-dark .continuous-draw-skip {
             } catch (e) {}
         }
 
-        function filterRegion(region, btnElement) {
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            btnElement.classList.add('active');
-
-            const cards = document.querySelectorAll('.card');
-            cards.forEach(card => {
-                if (region === 'all' || card.getAttribute('data-region') === region) {
-                    card.style.display = 'flex';
-                } else {
-                    card.style.display = 'none';
-                }
-            });
-        }
-
-        function markVisited(id) {
-            const btn = document.getElementById('btn-' + id);
-            if (btn) {
-                btn.classList.add('clicked');
-                let visited = JSON.parse(localStorage.getItem('visited_lines') || '[]');
-                if (!visited.includes(id)) {
-                    visited.push(id);
-                    localStorage.setItem('visited_lines', JSON.stringify(visited));
-                }
-            }
-        }
-
         window.onload = function() {
-            showPage('draws', document.querySelectorAll('.page-tab')[0]);
-
             // 重新整理後恢復上次選擇的縣市，而不是每次都回到「全部」。
             let savedRegion = 'all';
             try {
@@ -1417,11 +1289,6 @@ html.theme-dark .continuous-draw-skip {
             }
             filterDrawRegion(savedRegion, savedButton);
 
-            let visited = JSON.parse(localStorage.getItem('visited_lines') || '[]');
-            visited.forEach(id => {
-                const btn = document.getElementById('btn-' + id);
-                if (btn) btn.classList.add('clicked');
-            });
             restoreDrawVisited();
         };
     </script>
@@ -1430,7 +1297,7 @@ html.theme-dark .continuous-draw-skip {
 (function () {
     "use strict";
 
-    var DRAWN_KEY = "funbox_continuous_draw_1120_1121_drawn";
+    var DRAWN_KEY = "funbox_continuous_draw_1203_1204_drawn";
     // 將舊版「已變灰／已點過」的抽獎按鈕同步到快速抽選紀錄。
     // 同一個網址下，換 HTML 不會清掉 localStorage；這裡把舊紀錄補進新的 DRAWN_KEY。
     function migrateLegacyDrawnRecords() {
@@ -1708,12 +1575,12 @@ html.theme-dark .continuous-draw-skip {
             if (rowId) {
                 var visited = [];
                 try {
-                    visited = JSON.parse(localStorage.getItem("visited_draw_links_1120_1121") || "[]");
+                    visited = JSON.parse(localStorage.getItem("visited_draw_links_1203_1204") || "[]");
                 } catch (e) {}
                 if (!visited.includes(rowId)) {
                     visited.push(rowId);
                     try {
-                        localStorage.setItem("visited_draw_links_1120_1121", JSON.stringify(visited));
+                        localStorage.setItem("visited_draw_links_1203_1204", JSON.stringify(visited));
                     } catch (e) {}
                 }
             }
@@ -1734,7 +1601,7 @@ html.theme-dark .continuous-draw-skip {
         var map = drawnMap();
         var visited = [];
         try {
-            visited = JSON.parse(localStorage.getItem("visited_draw_links_1120_1121") || "[]");
+            visited = JSON.parse(localStorage.getItem("visited_draw_links_1203_1204") || "[]");
             if (!Array.isArray(visited)) visited = [];
         } catch (e) { visited = []; }
 
@@ -2612,24 +2479,36 @@ function render() {
             btn.textContent = (candidateRegion === "all" ? "全部" : candidateRegion) + " (" + count + ")";
         });
 
-        // 2) 商品：依「縣市 + 時間」決定可選商品。
+        // 2) 商品：依目前抽選資料自動建立商品選項，再依「縣市 + 時間」篩選。
+        //    新的一期不需要沿用上一期的 BX 型號清單。
         var select = document.getElementById("drawProductFilter");
         if (select) {
-            Array.from(select.options).forEach(function(option){
-                var value = option.value || "all";
-                if (value === "all") {
-                    option.hidden = false;
-                    option.disabled = false;
-                    option.style.display = "";
-                    return;
-                }
+            var selectedProduct = product;
+            var modelSet = new Set();
+            stores.forEach(function(store){
+                store.models.forEach(function(model){ modelSet.add(model); });
+            });
+            var modelList = Array.from(modelSet).sort(function(a, b){
+                return a.localeCompare(b, "zh-Hant", {numeric:true});
+            });
+            select.innerHTML = '<option value="all">全部商品</option>';
+            modelList.forEach(function(model){
+                var option = document.createElement("option");
+                option.value = model;
+                option.textContent = model;
                 var available = stores.some(function(store){
-                    return matches(store, region, value, time);
+                    return matches(store, region, model, time);
                 });
                 option.hidden = !available;
                 option.disabled = !available;
                 option.style.display = available ? "" : "none";
+                select.appendChild(option);
             });
+            if (modelSet.has(selectedProduct) || selectedProduct === "all") {
+                select.value = selectedProduct;
+            } else {
+                select.value = "all";
+            }
         }
 
         // 3) 時間：依「縣市 + 商品」決定可選時間；按鈕只顯示時間名稱，不顯示數量。
@@ -2899,18 +2778,16 @@ function render() {
     const originalText = el.textContent;
 
     function resetDrawGrayState() {
-        // 清除目前 11/20-11/21 的紀錄，也一併清除前一期紀錄。
-        const keys = [
-            'funbox_continuous_draw_1120_1121_drawn',
-            'visited_draw_links_1120_1121',
-            'funbox_continuous_draw_1113_1114_drawn',
-            'visited_draw_links_1113_1114',
-            'funbox_continuous_draw_1106_1107_drawn',
-            'visited_draw_links_1106_1107',
-            'funbox_continuous_draw_1002_1003_drawn',
-            'visited_draw_links_1002_1003',
-            'funbox_continuous_draw_v9_drawn'
-        ];
+        // 清除所有抽選期別的已抽紀錄，但保留好友清單、主題及自動抽選間隔設定。
+        const keys = [];
+        try {
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (/^(funbox_continuous_draw_.*_drawn|visited_draw_links_.*)$/.test(key || '')) {
+                    keys.push(key);
+                }
+            }
+        } catch (e) {}
         keys.forEach(function (key) {
             try { localStorage.removeItem(key); } catch (e) {}
         });
