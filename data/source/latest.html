@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+
 <!DOCTYPE html>
 
 <html lang="zh-TW">
@@ -927,12 +928,19 @@ html.theme-dark .continuous-draw-skip {
         'funbox_selected_draw_product',
         'funbox_selected_draw_time'
       ].forEach(function(key){ try { localStorage.removeItem(key); } catch(e) {} });
+
+      // 只在新一期第一次載入時清除舊自動抽選狀態。
+      // 不可每次重新載入都清除：自動連抽的後續抽選會導向 LINE，
+      // 使用者按返回鍵時需要靠 sessionStorage 恢復下一筆。
+      [
+        'funbox_draw_mode',
+        'funbox_auto_draw_active',
+        'funbox_auto_draw_pending_url',
+        'funbox_auto_draw_lower_sequence'
+      ].forEach(function(key){ try { sessionStorage.removeItem(key); } catch(e) {} });
+
       localStorage.setItem(marker, 'done');
     }
-  } catch(e) {}
-  try {
-    ['funbox_draw_mode','funbox_auto_draw_active','funbox_auto_draw_pending_url','funbox_auto_draw_lower_sequence']
-      .forEach(function(key){ try { sessionStorage.removeItem(key); } catch(e) {} });
   } catch(e) {}
 })();
 </script>
@@ -990,7 +998,7 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 </style>
 <div class="draw-title-wrap">
 <div class="draw-header-actions">
-<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/04 06:24</div>
+<div class="draw-last-updated" id="hiddenDrawReset" style="cursor:default;user-select:none;-webkit-user-select:none;" title="2 秒內快速點擊 3 下可重置所有已抽選灰底">最後更新：2026/12/04 12:52</div>
 <button aria-checked="false" aria-label="切換暗黑模式" class="theme-toggle" id="themeToggle" role="switch" type="button">
 <span aria-hidden="true" class="theme-toggle-icon" id="themeToggleIcon">🌙</span>
 <span class="theme-toggle-label" id="themeToggleLabel">暗黑模式</span>
@@ -1020,7 +1028,7 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div aria-live="polite" id="continuousDrawAutoStatus" role="status" style="margin-top:8px;text-align:center;font-size:12px;line-height:1.5;color:#666;">自動偵測：目前為手動模式</div>
 </div>
 </div>
-<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">目前尚無資料</div></div>
+<div class="draw-missing-box"><div class="draw-missing-title">本週未販售陀螺門市</div><div class="draw-missing-row">Funbox－南港LaLaport</div><div class="draw-missing-row">Funbox－樹林秀泰</div><div class="draw-missing-row">Funbox－澎坊商場</div><div class="draw-missing-row">來玩聚－台北地下街16號</div></div>
 <div class="draw-filter-btn-group"><button class="filter-btn active" onclick="filterDrawRegion('all', this)">全部 (78)</button><button class="filter-btn" onclick="filterDrawRegion('台北市', this)">台北市 (13)</button><button class="filter-btn" onclick="filterDrawRegion('新北市', this)">新北市 (9)</button><button class="filter-btn" onclick="filterDrawRegion('桃園市', this)">桃園市 (7)</button><button class="filter-btn" onclick="filterDrawRegion('新竹市', this)">新竹市 (3)</button><button class="filter-btn" onclick="filterDrawRegion('新竹縣', this)">新竹縣 (2)</button><button class="filter-btn" onclick="filterDrawRegion('苗栗縣', this)">苗栗縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('台中市', this)">台中市 (11)</button><button class="filter-btn" onclick="filterDrawRegion('彰化縣', this)">彰化縣 (2)</button><button class="filter-btn" onclick="filterDrawRegion('雲林縣', this)">雲林縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('嘉義市', this)">嘉義市 (3)</button><button class="filter-btn" onclick="filterDrawRegion('台南市', this)">台南市 (5)</button><button class="filter-btn" onclick="filterDrawRegion('高雄市', this)">高雄市 (13)</button><button class="filter-btn" onclick="filterDrawRegion('屏東縣', this)">屏東縣 (3)</button><button class="filter-btn" onclick="filterDrawRegion('宜蘭縣', this)">宜蘭縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('花蓮縣', this)">花蓮縣 (1)</button><button class="filter-btn" onclick="filterDrawRegion('台東縣', this)">台東縣 (2)</button><button class="filter-btn" onclick="filterDrawRegion('澎湖縣', this)">澎湖縣 (1)</button></div>
 <div class="draw-secondary-filters">
 <div class="product-filter-wrap">
@@ -1041,9 +1049,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-list">
 <div class="draw-city-group" data-draw-city-group="台北市">
 <div class="draw-city" data-draw-city-heading="台北市">台北市</div>
-<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台北忠孝遠東SOGO</div><div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items"> <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QmiRlTg" data-draw-id="draw-funbox-zhongxiao-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div> <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/X0tq40y" data-draw-id="draw-funbox-zhongxiao-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div></div></div> <div class="draw-store" data-draw-city="台北市" data-draw-start-time=""><div class="draw-store-name">Funbox－三越南西</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-02-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-02-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台北忠孝遠東SOGO</div><div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items"> <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QmiRlTg" data-draw-id="draw-funbox-zhongxiao-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div> <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/X0tq40y" data-draw-id="draw-funbox-zhongxiao-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div></div></div> <div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－三越南西</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5g15oDv" data-draw-id="draw-roster-02-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/WzKJSaE" data-draw-id="draw-roster-02-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="台北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－新光三越站前店</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qv5rcVN" data-draw-id="draw-roster-03-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1088,9 +1096,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 </div>
 <div class="draw-city-group" data-draw-city-group="新北市">
 <div class="draw-city" data-draw-city-heading="新北市">新北市</div>
-<div class="draw-store" data-draw-city="新北市" data-draw-start-time=""><div class="draw-store-name">Funbox－比漾廣場</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-14-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-14-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="新北市" data-draw-start-time=""><div class="draw-store-name">Funbox－比漾廣場</div><div class="draw-start">抽選/購買時間：2026/12/04 開店～2026/12/05 21:00前</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/NdILaUc" data-draw-id="draw-roster-14-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/PXjebzg" data-draw-id="draw-roster-14-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="新北市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－板橋遠百中山店</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/71lyBUp" data-draw-id="draw-roster-15-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1125,25 +1133,25 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-city-group" data-draw-city-group="桃園市">
 <div class="draw-city" data-draw-city-heading="桃園市">桃園市</div>
 <div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－桃園站前</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items"><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/U2TNZl2" data-draw-id="draw-funbox-taoyuan-zhanqian-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div><div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/8prz5TE" data-draw-id="draw-funbox-taoyuan-zhanqian-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div></div></div>
-<div class="draw-store" data-draw-city="桃園市" data-draw-start-time=""><div class="draw-store-name">Funbox－桃園遠東</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-24-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-24-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－桃園遠東</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/U1FhUR2" data-draw-id="draw-roster-24-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/v8kqNsh" data-draw-id="draw-roster-24-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="桃園市" data-draw-start-time=""><div class="draw-store-name">Funbox－中壢SOGO</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-25-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-25-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－中壢SOGO</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/8qQfyoK" data-draw-id="draw-roster-25-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/TLqnq3V" data-draw-id="draw-roster-25-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="桃園市" data-draw-start-time=""><div class="draw-store-name">Funbox－中壢大江</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-26-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-26-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－中壢大江</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/TEgQCY7" data-draw-id="draw-roster-26-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/WsJ3CTu" data-draw-id="draw-roster-26-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="桃園市" data-draw-start-time=""><div class="draw-store-name">Funbox－桃園環球A8</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-27-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-27-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－桃園環球A8</div><div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 21:00；購買資格：12/4、12/5 每日 11:00～21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Yz42rHb" data-draw-id="draw-roster-27-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/zkZbjcR" data-draw-id="draw-roster-27-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div><span class="draw-pending-label">待補網址</span></div>
 </div></div>
-<div class="draw-store" data-draw-city="桃園市" data-draw-start-time=""><div class="draw-store-name">Funbox－台茂購物中心</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-28-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-28-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台茂購物中心</div><div class="draw-start">抽選期間：2026/12/04 11:00～2026/12/05 21:30；開抽即開賣，請於門市營業時間兌換</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/6HO7Del" data-draw-id="draw-roster-28-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/qke1C8o" data-draw-id="draw-roster-28-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div><span class="draw-pending-label">待補網址</span></div>
 </div></div>
 <div class="draw-store" data-draw-city="桃園市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－桃園環球A19</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Ud543uJ" data-draw-id="draw-roster-29-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1168,16 +1176,16 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/x0gpksTb" data-draw-id="draw-roster-33-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/OKIxAS1" data-draw-id="draw-roster-33-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="新竹縣" data-draw-start-time=""><div class="draw-store-name">Funbox－新竹享平方</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-34-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-34-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="新竹縣" data-draw-start-time="11:00"><div class="draw-store-name">FunBox－享平方店</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/SWrxTgW" data-draw-id="draw-roster-34-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/PP7StZS" data-draw-id="draw-roster-34-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 </div>
 <div class="draw-city-group" data-draw-city-group="苗栗縣">
 <div class="draw-city" data-draw-city-heading="苗栗縣">苗栗縣</div>
-<div class="draw-store" data-draw-city="苗栗縣" data-draw-start-time=""><div class="draw-store-name">Funbox－苗栗尚順</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-35-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-35-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="苗栗縣" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－苗栗尚順</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 20:30</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5swL3xY" data-draw-id="draw-roster-35-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/WmwFLqv" data-draw-id="draw-roster-35-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 </div>
 <div class="draw-city-group" data-draw-city-group="台中市">
@@ -1190,9 +1198,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QPe5zoF" data-draw-id="draw-roster-37-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/n7WDsWs" data-draw-id="draw-roster-37-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－台中遠東</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-38-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-38-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台中遠東</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/NumzNqR" data-draw-id="draw-roster-38-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/zlcWTlUR" data-draw-id="draw-roster-38-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－廣三SOGO</div><div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/yCJKjkeR" data-draw-id="draw-funbox-guangsan-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1202,40 +1210,40 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/ZFW7vny" data-draw-id="draw-roster-40-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Y05HnD0" data-draw-id="draw-roster-40-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－台中新時代</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-41-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-41-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台中新時代</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/sIFCEI4" data-draw-id="draw-roster-41-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/xH7Kc3l" data-draw-id="draw-roster-41-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－文心秀泰</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-42-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-42-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－文心秀泰</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/y4FqBHB" data-draw-id="draw-roster-42-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/sBUAl9I" data-draw-id="draw-roster-42-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－麗寶一期</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-43-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-43-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－麗寶一期</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/o7fFACt" data-draw-id="draw-roster-43-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/y6iJ00g" data-draw-id="draw-roster-43-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台中港三井</div><div class="draw-start">抽選時間：2026/12/04 11:00～2026/12/05 20:30</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Y49M9pQ" data-draw-id="draw-funbox-taichung-mitsui-bx54-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/9fohUlZ" data-draw-id="draw-funbox-taichung-mitsui-cx20-1204" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－台中Lalaport</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-45-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-45-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台中Lalaport</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5QVUno2" data-draw-id="draw-roster-45-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/749HQ3i" data-draw-id="draw-roster-45-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台中市" data-draw-start-time=""><div class="draw-store-name">Funbox－台中漢神洲際</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-46-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-46-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台中市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台中漢神洲際</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/NxAknbv" data-draw-id="draw-roster-46-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/N9CpXAS2" data-draw-id="draw-roster-46-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 </div>
 <div class="draw-city-group" data-draw-city-group="彰化縣">
 <div class="draw-city" data-draw-city-heading="彰化縣">彰化縣</div>
-<div class="draw-store" data-draw-city="彰化縣" data-draw-start-time=""><div class="draw-store-name">來玩聚－彰化家樂福</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-47-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-47-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="彰化縣" data-draw-start-time="10:00"><div class="draw-store-name">來玩聚－彰化店</div><div class="draw-start">抽選/購買時間：2026/12/04 10:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/RzJeEjS" data-draw-id="draw-roster-47-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/5Fq0MPth" data-draw-id="draw-roster-47-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="彰化縣" data-draw-start-time=""><div class="draw-store-name">來玩聚－員林大潤發</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-48-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-48-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="彰化縣" data-draw-start-time="10:00"><div class="draw-store-name">來玩聚－員林店</div><div class="draw-start">抽選/購買時間：2026/12/04 10:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/ptdHu3D" data-draw-id="draw-roster-48-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/zeXNr4n" data-draw-id="draw-roster-48-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 </div>
 <div class="draw-city-group" data-draw-city-group="雲林縣">
@@ -1248,9 +1256,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/Zfwj0MW" data-draw-id="draw-roster-50-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/PIRtGqP" data-draw-id="draw-roster-50-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="嘉義市" data-draw-start-time=""><div class="draw-store-name">Funbox－嘉義耐斯</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-51-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-51-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="嘉義市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－嘉義耐斯</div><div class="draw-start">抽籤時間：2026/12/04 11:00～2026/12/05 21:00；中籤結帳：12/04 11:00～22:00、12/05 11:00～21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/OMXjSBp" data-draw-id="draw-roster-51-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/twqe94x" data-draw-id="draw-roster-51-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="嘉義市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－嘉義三越</div><div class="draw-start">抽選開放：2026/12/04 11:00；購買資格券有效期間：12/4 11:00～22:00、12/5 11:00～21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/xGtLna7" data-draw-id="draw-roster-52-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1263,9 +1271,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/QA9KITw" data-draw-id="draw-roster-53-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/993Uxru" data-draw-id="draw-roster-53-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="台南市" data-draw-start-time=""><div class="draw-store-name">Funbox－台南西門</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-54-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-54-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="台南市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－台南新天地</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/q0RjjYG" data-draw-id="draw-roster-54-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/xwJnxAM" data-draw-id="draw-roster-54-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="台南市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－南紡購物中心</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/WJebdDt" data-draw-id="draw-roster-55-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
@@ -1295,9 +1303,9 @@ try { localStorage.removeItem('visited_lines'); } catch (e) {}
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/rN3BRt6" data-draw-id="draw-roster-61-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/xn3wBX2" data-draw-id="draw-roster-61-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
-<div class="draw-store" data-draw-city="高雄市" data-draw-start-time=""><div class="draw-store-name">Funbox－高雄左營</div><div class="draw-start">抽選時間：待公告</div><div class="draw-items">
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-62-bx54-1204-1205" data-draw-pending="true"><div class="draw-product">BX-54 凱旋極神</div><span class="draw-pending-label">待補網址</span></div>
-<div class="draw-item draw-item-pending" data-draw-id="draw-roster-62-cx20-1204-1205" data-draw-pending="true"><div class="draw-product">CX-20 豪華改造組</div><span class="draw-pending-label">待補網址</span></div>
+<div class="draw-store" data-draw-city="高雄市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－高雄左營</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/t0KhBqD" data-draw-id="draw-roster-62-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
+<div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/ZRUk7Hx" data-draw-id="draw-roster-62-cx20-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">CX-20 豪華改造組C</div></div>
 </div></div>
 <div class="draw-store" data-draw-city="高雄市" data-draw-start-time="11:00"><div class="draw-store-name">Funbox－夢時代二館</div><div class="draw-start">抽選/購買時間：2026/12/04 11:00～2026/12/05 21:00</div><div class="draw-items">
 <div class="draw-item draw-item-clickable" data-draw-href="https://lin.ee/tKj1DW7" data-draw-id="draw-roster-63-bx54-1204-1205" onclick="openDrawRow(event, this)" onkeydown="handleDrawRowKey(event, this)" role="link" tabindex="0"><div class="draw-product">BX-54 凱旋極神0-70LP</div></div>
